@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>LINE 按鈕手機測試</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; margin: 0; background: #fff; color: #333; }
+        main { max-width: 420px; margin: 0 auto; padding: 24px 22px 40px; text-align: center; }
+        h1 { font-size: 20px; margin: 0 0 4px; }
+        h2 { font-size: 18px; margin: 0 0 12px; }
+        p { font-size: 16px; line-height: 1.6; margin: 12px 0 0; text-wrap: balance; }
+        p span { white-space: nowrap; }
+        section { padding: 22px 0 26px; }
+        #phone section + section { border-top: 1px solid #e6e6e6; }
+        #phone, #pc, #in-line, #copy-box, #back-note { display: none; }
+        #phone + #copy-box { border-top: 1px solid #e6e6e6; }
+        .btn { display: inline-block; box-sizing: border-box; min-width: 270px; padding: 14px 24px; font: bold 18px -apple-system, sans-serif; border-radius: 50px; text-decoration: none; cursor: pointer; }
+        .green { color: #fff; background: #00b900; border: 2px solid #00b900; box-shadow: 0 4px 6px rgba(0,0,0,.1); }
+        .plain { color: #067a35; background: #fff; border: 2px solid #00b900; }
+        .grey { color: #333; background: #f0f0f0; border: 0; font-size: 16px; }
+        .note, .info { color: #666; font-size: 14px; margin: 0; }
+        #tip { margin: 0 0 16px; }
+        #back-note { margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff4e5; color: #7a4100; font-weight: bold; }
+        #pc svg { width: 240px; height: 240px; margin-top: 8px; }
+        #copy-note a { word-break: break-all; -webkit-user-select: all; user-select: all; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>LINE 按鈕手機測試</h1>
+        <p class="note">店家自己測試用，會打開樂樂家的 LINE</p>
+
+        <section id="pc">
+            <h2>請用手機掃描，在手機上測</h2>
+            <svg viewBox="0 0 41 41" role="img" aria-label="QR code" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path d="M4 4h7v1h-7zM12 4h2v1h-2zM16 4h4v1h-4zM22 4h1v1h-1zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM16 5h3v1h-3zM20 5h1v1h-1zM22 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h2v1h-2zM16 6h1v1h-1zM18 6h1v1h-1zM21 6h5v1h-5zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM15 7h1v1h-1zM20 7h2v1h-2zM25 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM20 8h2v1h-2zM23 8h1v1h-1zM25 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h2v1h-2zM19 9h1v1h-1zM22 9h1v1h-1zM24 9h5v1h-5zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h1v1h-1zM21 11h5v1h-5zM28 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h3v1h-3zM15 12h2v1h-2zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h10v1h-10zM36 12h1v1h-1zM6 13h1v1h-1zM8 13h2v1h-2zM12 13h1v1h-1zM18 13h4v1h-4zM25 13h3v1h-3zM29 13h1v1h-1zM33 13h3v1h-3zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h3v1h-3zM14 14h1v1h-1zM17 14h3v1h-3zM22 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM7 15h2v1h-2zM11 15h1v1h-1zM17 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM26 15h3v1h-3zM36 15h1v1h-1zM4 16h2v1h-2zM7 16h1v1h-1zM9 16h2v1h-2zM13 16h1v1h-1zM15 16h3v1h-3zM19 16h2v1h-2zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM32 16h2v1h-2zM6 17h4v1h-4zM11 17h2v1h-2zM15 17h1v1h-1zM17 17h2v1h-2zM22 17h3v1h-3zM28 17h2v1h-2zM31 17h1v1h-1zM33 17h2v1h-2zM7 18h1v1h-1zM10 18h2v1h-2zM16 18h1v1h-1zM19 18h1v1h-1zM21 18h2v1h-2zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM32 18h1v1h-1zM35 18h1v1h-1zM5 19h3v1h-3zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h3v1h-3zM19 19h3v1h-3zM25 19h7v1h-7zM33 19h1v1h-1zM4 20h4v1h-4zM10 20h4v1h-4zM15 20h2v1h-2zM21 20h1v1h-1zM23 20h4v1h-4zM30 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM4 21h1v1h-1zM6 21h2v1h-2zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h2v1h-2zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM33 21h3v1h-3zM4 22h2v1h-2zM7 22h5v1h-5zM13 22h2v1h-2zM16 22h2v1h-2zM19 22h3v1h-3zM24 22h6v1h-6zM31 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM21 23h5v1h-5zM29 23h3v1h-3zM35 23h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h2v1h-2zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h3v1h-3zM30 24h1v1h-1zM32 24h2v1h-2zM35 24h1v1h-1zM4 25h2v1h-2zM8 25h1v1h-1zM11 25h2v1h-2zM14 25h1v1h-1zM20 25h2v1h-2zM23 25h1v1h-1zM26 25h2v1h-2zM29 25h1v1h-1zM31 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM7 26h1v1h-1zM10 26h4v1h-4zM17 26h1v1h-1zM20 26h2v1h-2zM23 26h1v1h-1zM25 26h1v1h-1zM27 26h2v1h-2zM31 26h1v1h-1zM35 26h1v1h-1zM6 27h4v1h-4zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM23 27h3v1h-3zM28 27h1v1h-1zM30 27h3v1h-3zM35 27h2v1h-2zM4 28h3v1h-3zM10 28h2v1h-2zM13 28h4v1h-4zM18 28h2v1h-2zM21 28h1v1h-1zM25 28h8v1h-8zM35 28h1v1h-1zM12 29h3v1h-3zM16 29h2v1h-2zM19 29h1v1h-1zM21 29h1v1h-1zM25 29h4v1h-4zM32 29h1v1h-1zM34 29h2v1h-2zM4 30h7v1h-7zM12 30h1v1h-1zM15 30h6v1h-6zM22 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h2v1h-2zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h2v1h-2zM17 31h2v1h-2zM20 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM27 33h2v1h-2zM30 33h3v1h-3zM34 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM13 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM21 34h2v1h-2zM24 34h1v1h-1zM26 34h1v1h-1zM30 34h5v1h-5zM4 35h1v1h-1zM10 35h1v1h-1zM15 35h1v1h-1zM18 35h5v1h-5zM25 35h5v1h-5zM4 36h7v1h-7zM12 36h4v1h-4zM17 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM25 36h2v1h-2zM28 36h1v1h-1zM30 36h1v1h-1zM33 36h1v1h-1zM36 36h1v1h-1z"/></svg>
+        </section>
+
+        <section id="in-line">
+            <h2>這一頁不能在 LINE 裡測</h2>
+            <p>按下面的按鈕複製網址，<br>再到 Chrome、Safari 或三星瀏覽器貼上。</p>
+        </section>
+
+        <div id="phone">
+            <p id="back-note"></p>
+            <section>
+                <h2>① 按綠色按鈕，按一下就好</h2>
+                <p id="tip"></p>
+                <a id="way1" class="btn green" href="#">👉 點此開啟 LINE</a>
+                <p><b>LINE 打開就完成了。</b><br>如果 LINE 問要不要授權，請同意。</p>
+            </section>
+            <section>
+                <h2>② LINE 沒打開，才按這個</h2>
+                <a id="way2" class="btn plain" href="#">換另一種方式開</a>
+            </section>
+        </div>
+
+        <section id="copy-box">
+            <h2 id="copy-title">③ 再用無痕分頁測一次</h2>
+            <button id="copy" class="btn grey" type="button">複製網址</button>
+            <p id="copy-note"></p>
+        </section>
+        <p class="info" id="info"></p>
+    </main>
+
+    <script>
+        // 只放按鈕，這一頁不送任何資料。按了之後會在 LINE 裡開樂樂家的正式中繼頁，
+        // 廣告活動欄（utm_campaign）帶 TEST 記號，不帶點擊編號，所以不會產生廣告轉換。
+        const LIFF_ID = "2010863844-o2W4ValF";
+        const PAGE_URL = "https://bestmovertw.github.io/line-bridge/t";
+
+        // 跟試驗版中繼頁同一段程式。差別只有第二個參數：這裡填測試頁自己，
+        // Android 沒打開 LINE 時會回到這一頁說明，不會跑到 LINE 的加好友網頁，被誤認成成功。
+        function openInLineLink(liffUrl, addFriendUrl) {
+            if (/android/i.test(navigator.userAgent)) {
+                return `intent://${liffUrl.replace('https://', '')}#Intent;scheme=https;action=android.intent.action.VIEW;` +
+                    `category=android.intent.category.BROWSABLE;package=jp.naver.line.android;` +
+                    `S.browser_fallback_url=${encodeURIComponent(addFriendUrl)};end`;
+            }
+            return liffUrl.replace('https://liff.line.me/', 'https://line.me/R/app/');
+        }
+
+        const ua = navigator.userAgent;
+        const os = /android/i.test(ua) ? 'android' : /iphone|ipod/i.test(ua) ? 'iphone' : /ipad/i.test(ua) ? 'ipad' : '';
+        const [, browser, browserName] = [
+            [/ line\//i, 'line', 'LINE 內建瀏覽器'],
+            [/samsungbrowser/i, 'samsung', '三星瀏覽器'],
+            [/gsa\//i, 'googleapp', 'Google App'],
+            [/fban|fbav|instagram/i, 'fbig', 'Facebook／Instagram'],
+            [/edga|edgios/i, 'edge', 'Edge'],
+            [/miuibrowser/i, 'xiaomi', '小米瀏覽器'],
+            [/heytapbrowser/i, 'oppo', 'OPPO 瀏覽器'],
+            [/vivobrowser/i, 'vivo', 'vivo 瀏覽器'],
+            [/huaweibrowser/i, 'huawei', '華為瀏覽器'],
+            [/opr\/|opt\//i, 'opera', 'Opera'],
+            [/fxios|firefox/i, 'firefox', 'Firefox'],
+            [/crios|chrome\//i, 'chrome', 'Chrome'],
+            [/safari/i, 'safari', 'Safari'],
+            [/^/, 'other', '其他瀏覽器']
+        ].find(([re]) => re.test(ua));
+
+        // 網址後面的 ?p＝無痕測試（「複製網址」會加上）；back＝剛剛第幾個按鈕沒打開 LINE；c＝沿用同一個測試編號
+        const params = new URLSearchParams(location.search);
+        const isPrivate = params.has('p');
+        const back = params.get('back');
+        let code = params.get('c') || '';
+        if (!/^[2-9A-Z]{4}$/.test(code)) {
+            code = '';
+            for (let i = 0; i < 4; i++) code += '23456789ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 31)];
+        }
+
+        // 記號例：TEST-1226-android-chrome-1-K7Q2-p（系統、瀏覽器、第幾個按鈕、測試編號；最後的 p 是無痕）
+        const query = (way) => 'in_liff=1&gclid=&gbraid=&wbraid=' +
+            `&utm_campaign=TEST-1226-${os}-${browser}-${way}-${code}${isPrivate ? '-p' : ''}`;
+        const backTo = (way) => `${PAGE_URL}?${isPrivate ? 'p&' : ''}back=${way}&c=${code}`;
+
+        const el = (id) => document.getElementById(id);
+        const show = (id) => { el(id).style.display = 'block'; };
+        let copyUrl = PAGE_URL;
+        if (!os) {
+            show('pc');
+        } else if (browser === 'line') {
+            show('in-line');
+            show('copy-box');
+            el('copy-title').textContent = '';
+        } else {
+            show('phone');
+            const android = os === 'android';
+            el('way1').href = openInLineLink(`https://liff.line.me/${LIFF_ID}?${query(1)}`, backTo(1));
+            // 第二種：LINE 自己的網頁「啟動LINE應用程式」按鈕用的連結
+            el('way2').href = android
+                ? `intent://app/${LIFF_ID}?${query(2)}#Intent;scheme=line;action=android.intent.action.VIEW;` +
+                    `category=android.intent.category.BROWSABLE;package=jp.naver.line.android;` +
+                    `S.browser_fallback_url=${encodeURIComponent(backTo(2))};end`
+                : `line://app/${LIFF_ID}?${query(2)}`;
+            el('tip').innerHTML = android
+                ? '如果跳出詢問，<span>按「離開」或「開啟」。</span>'
+                : '如果跳出詢問，<span>按「允許」或「打開」。</span><br>如果停在 LINE 的網頁，<span>按「啟動LINE應用程式」。</span>' +
+                    (browser === 'safari' ? '<br>按過「取消」的話，<span>把 Safari 整個關掉再重來。</span>' : '');
+            if (back === '1' || back === '2') {
+                show('back-note');
+                el('back-note').innerHTML = back === '1'
+                    ? '剛剛 LINE 沒有打開。<br>如果不是按錯，請改按②。'
+                    : '②也沒有打開 LINE，<br>請把這一頁截圖傳給我。';
+            }
+            if (!isPrivate) {
+                show('copy-box');
+                copyUrl = `${PAGE_URL}?p`;
+                el('copy-note').innerHTML = `複製後，開一個無痕分頁${browser === 'safari' ? '<br>（Safari 叫「私密瀏覽」）' : ''}，<br>貼上網址，再按一次①。`;
+            }
+            const osName = { android: 'Android', iphone: 'iPhone', ipad: 'iPad' }[os];
+            el('info').textContent = `${osName}・${browserName}・${isPrivate ? '無痕分頁' : '一般分頁'}｜測試編號 ${code}`;
+        }
+
+        el('copy').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(copyUrl);
+                el('copy').textContent = '✅ 複製好了';
+            } catch (e) {
+                el('copy-note').innerHTML = `這個瀏覽器不能自動複製，請長按下面的網址複製：<br><a href="${copyUrl}">${copyUrl}</a>`;
+            }
+        });
+    </script>
+</body>
+</html>
