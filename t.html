@@ -7,23 +7,25 @@
     <title>LINE 按鈕手機測試</title>
     <style>
         body { font-family: -apple-system, sans-serif; margin: 0; background: #fff; color: #333; }
-        main { max-width: 420px; margin: 0 auto; padding: 24px 22px 40px; text-align: center; }
+        main { max-width: 420px; margin: 0 auto; padding: 22px 22px 40px; text-align: center; }
         h1 { font-size: 20px; margin: 0 0 4px; }
-        h2 { font-size: 18px; margin: 0 0 12px; }
+        h2 { font-size: 18px; margin: 0 0 10px; }
         p { font-size: 16px; line-height: 1.6; margin: 12px 0 0; text-wrap: balance; }
         p span { white-space: nowrap; }
-        section { padding: 22px 0 26px; }
-        #phone section + section { border-top: 1px solid #e6e6e6; }
-        #phone, #pc, #in-line, #copy-box, #back-note { display: none; }
+        section { padding: 20px 0 24px; }
+        section + section { border-top: 1px solid #e6e6e6; }
+        #phone, #pc, #in-line, #copy-box, .warn, .when { display: none; }
         #phone + #copy-box { border-top: 1px solid #e6e6e6; }
         .btn { display: inline-block; box-sizing: border-box; min-width: 270px; padding: 14px 24px; font: bold 18px -apple-system, sans-serif; border-radius: 50px; text-decoration: none; cursor: pointer; }
         .green { color: #fff; background: #00b900; border: 2px solid #00b900; box-shadow: 0 4px 6px rgba(0,0,0,.1); }
         .plain { color: #067a35; background: #fff; border: 2px solid #00b900; }
-        .grey { color: #333; background: #f0f0f0; border: 0; font-size: 16px; }
-        .note, .info { color: #666; font-size: 14px; margin: 0; }
-        #tip { margin: 0 0 16px; }
-        .done { display: none; color: #067a35; font-weight: bold; }
-        #back-note { margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff4e5; color: #7a4100; font-weight: bold; }
+        .grey { color: #333; background: #f0f0f0; border: 0; font-size: 16px; margin-top: 12px; }
+        .note { color: #666; font-size: 14px; margin: 0; }
+        .where { font-size: 15px; font-weight: bold; margin: 8px 0 0; }
+        #tip { margin: 0 0 14px; }
+        .when { margin: 10px auto 0; padding: 6px 14px; width: max-content; border-radius: 8px; background: #f0f0f0; font-size: 15px; font-weight: bold; }
+        .warn { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff4e5; color: #7a4100; font-weight: bold; }
+        .warn a { color: #7a4100; }
         #pc svg { width: 240px; height: 240px; margin-top: 8px; }
         #copy-note a { word-break: break-all; -webkit-user-select: all; user-select: all; }
     </style>
@@ -32,6 +34,7 @@
     <main>
         <h1>LINE 按鈕手機測試</h1>
         <p class="note">店家自己測試用，會打開樂樂家的 LINE</p>
+        <p class="where" id="where">第 3 版</p>
 
         <section id="pc">
             <h2>請用手機掃描，在手機上測</h2>
@@ -40,32 +43,36 @@
 
         <section id="in-line">
             <h2>這一頁不能在 LINE 裡測</h2>
-            <p>按下面的按鈕複製網址，<br>再到 Chrome、Safari 或三星瀏覽器貼上。</p>
+            <a id="open-out" class="btn green" href="https://bestmovertw.github.io/line-bridge/t?openExternalBrowser=1">用手機的瀏覽器打開</a>
+            <p>沒有反應的話，複製網址，<br>再到 Chrome、Safari 或三星瀏覽器貼上。</p>
         </section>
 
         <div id="phone">
-            <p id="back-note"></p>
+            <p class="warn" id="not-private">這不是無痕分頁。<br>請開一個無痕分頁，再貼一次網址。<br><a id="sure" href="#">確定是無痕分頁，按這裡</a></p>
+            <p class="warn" id="back-note"></p>
             <section>
-                <h2>① 按綠色按鈕，按一下就好</h2>
+                <h2>① 按綠色按鈕</h2>
                 <p id="tip"></p>
                 <a id="way1" class="btn green" href="#">👉 點此開啟 LINE</a>
-                <p class="done" id="done1">✅ ①按過了</p>
-                <p><b id="after1">LINE 打開就完成了。</b><br>如果 LINE 問要不要授權，請同意。</p>
+                <p class="when" id="when1"></p>
+                <p><b>看到樂樂家的聊天或加好友畫面，<br>才算成功。</b><span id="next1"></span></p>
+                <p>停在別的畫面，請截圖。<br>LINE 問要不要授權，請同意。<br>「打給專人」不要按，會真的打電話。</p>
             </section>
             <section id="second">
                 <h2 id="title2">② LINE 沒打開，才按這個</h2>
                 <a id="way2" class="btn plain" href="#">換另一種方式開</a>
-                <p class="done" id="done2">✅ ②按過了</p>
+                <p class="when" id="when2"></p>
                 <p id="after2"></p>
             </section>
         </div>
 
         <section id="copy-box">
-            <h2 id="copy-title">③ 再用無痕分頁測一次</h2>
-            <button id="copy" class="btn grey" type="button">複製網址</button>
+            <h2 id="copy-title">③ 換地方再測</h2>
+            <p id="copy-tip"></p>
+            <button id="copy-private" class="btn grey" type="button">複製網址，貼到無痕分頁</button>
+            <button id="copy-plain" class="btn grey" type="button">複製網址，貼到別的瀏覽器</button>
             <p id="copy-note"></p>
         </section>
-        <p class="info" id="info"></p>
     </main>
 
     <script>
@@ -105,34 +112,69 @@
             [/^/, 'other', '其他瀏覽器']
         ].find(([re]) => re.test(ua));
 
-        // 網址後面的 ?p＝無痕測試（「複製網址」會加上）；back＝剛剛第幾個按鈕沒打開 LINE；c＝沿用同一個測試編號
-        const params = new URLSearchParams(location.search);
-        const isPrivate = params.has('p');
-        const back = params.get('back');
-        let code = params.get('c') || '';
-        if (!/^[2-9A-Z]{4}$/.test(code)) {
-            code = '';
-            for (let i = 0; i < 4; i++) code += '23456789ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 31)];
-        }
+        // 瀏覽器不給存資料時照樣能用，只是重新載入後不記得按過的時間
+        const read = (box, key) => { try { return window[box].getItem(key); } catch (e) { return null; } };
+        const write = (box, key, value) => { try { window[box].setItem(key, value); } catch (e) {} };
 
-        // 記號例：TEST-1227-android-chrome-1-K7Q2-p（系統、瀏覽器、第幾個按鈕、測試編號；最後的 p 是無痕）
+        // 網址後面的 p＝無痕測試（「貼到無痕分頁」會加上）；back＝剛剛第幾個按鈕沒打開 LINE；c＝沿用同一個測試編號。
+        // 一般分頁會在這個瀏覽器留一個記號：無痕分頁看不到它，看得到就代表網址貼錯分頁了（p=1 是測試的人自己確認過）。
+        const params = new URLSearchParams(location.search);
+        const wrongTab = params.has('p') && params.get('p') !== '1' && read('localStorage', 'line_test_normal') === '1';
+        const isPrivate = params.has('p') && !wrongTab;
+        if (!params.has('p')) write('localStorage', 'line_test_normal', '1');
+        const back = params.get('back');
+
+        // 測試編號和按過的時間留在這個分頁，手機把分頁重新載入也不會變
+        let state = {};
+        try { state = JSON.parse(read('sessionStorage', 'line_test_state')) || {}; } catch (e) {}
+        const isCode = (c) => /^[2-9A-Z]{4}$/.test(c || '');
+        if (isCode(params.get('c')) ? params.get('c') !== state.code : !isCode(state.code)) {
+            let code = params.get('c');
+            if (!isCode(code)) {
+                code = '';
+                for (let i = 0; i < 4; i++) code += '23456789ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 31)];
+            }
+            state = { code };
+        }
+        const code = state.code;
+        const remember = () => write('sessionStorage', 'line_test_state', JSON.stringify(state));
+        remember();
+
+        // 記號例：TEST-V3-android-chrome-1-K7Q2-p（系統、瀏覽器、第幾個按鈕、測試編號；最後的 p 是無痕）
         // 第一個放 pc=1：中繼頁處理它的方式跟點擊編號一樣，來源變成 PC_QR_ 開頭＝排第一個的點擊編號過得去。
-        // 最後的 utm_content=END 用來看後面的參數有沒有被切斷。
-        const query = (way) => 'pc=1&gclid=&gbraid=&wbraid=&in_liff=1' +
-            `&utm_campaign=TEST-1227-${os}-${browser}-${way}-${code}${isPrivate ? '-p' : ''}&utm_content=END`;
-        const backTo = (way) => `${PAGE_URL}?${isPrivate ? 'p&' : ''}back=${way}&c=${code}`;
+        // x 是湊長度用的（真的點擊編號大約這麼長），中繼頁不理它。最後的 utm_content=END 有到＝整串都沒有被切斷。
+        const query = (way) => 'pc=1&x=TEST_0123456789-abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789_TEST-LENGTH' +
+            `&in_liff=1&utm_campaign=TEST-V3-${os}-${browser}-${way}-${code}${isPrivate ? '-p' : ''}&utm_content=END`;
+        const backTo = (way) => `${PAGE_URL}?${isPrivate ? 'p=1&' : ''}back=${way}&c=${code}`;
 
         const el = (id) => document.getElementById(id);
-        const show = (id) => { el(id).style.display = 'block'; };
-        let copyUrl = PAGE_URL;
+        const show = (id, on = true) => { el(id).style.display = on ? 'block' : 'none'; };
+        const showTimes = () => {
+            for (const n of [1, 2]) {
+                el(`when${n}`).textContent = `${'①②'[n - 1]}按過了 ${state[`t${n}`]}`;
+                show(`when${n}`, !!state[`t${n}`]);
+            }
+        };
+        // 同一個分頁開過中繼頁的話，把它留下的點擊編號和來源拿掉，測試紀錄才不會混到舊的
+        const forgetOld = () => {
+            try { ['saved_gclid', 'saved_gbraid', 'saved_wbraid', 'saved_pc', 'lele_bridge_utm_v1'].forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
+        };
+        window.addEventListener('pageshow', forgetOld);
+        forgetOld();
+
         if (!os) {
             show('pc');
         } else if (browser === 'line') {
             show('in-line');
             show('copy-box');
-            el('copy-title').textContent = '';
+            show('copy-title', false);
+            show('copy-private', false);
+            el('copy-plain').textContent = '複製網址';
         } else {
             show('phone');
+            show('copy-box');
+            show('not-private', wrongTab);
+            el('sure').href = `${PAGE_URL}?p=1&c=${code}`;
             const android = os === 'android';
             el('way1').href = openInLineLink(`https://liff.line.me/${LIFF_ID}?${query(1)}`, backTo(1));
             // 第二種　Android：LINE 自己的網頁「啟動LINE應用程式」按鈕用的連結；iPhone：平常自動開 LINE 用的連結
@@ -141,41 +183,53 @@
                     `category=android.intent.category.BROWSABLE;package=jp.naver.line.android;` +
                     `S.browser_fallback_url=${encodeURIComponent(backTo(2))};end`
                 : `https://liff.line.me/${LIFF_ID}?${query(2)}`;
-            // iPhone 一般分頁：兩個都要按（按了才知道哪一種會把記號帶進 LINE）；無痕分頁只測①
-            if (!android && isPrivate) el('second').style.display = 'none';
-            if (!android && !isPrivate) {
-                el('after1').textContent = 'LINE 打開後，回到這一頁再按②。';
+            // iPhone 一般分頁：兩個都要按，才知道哪一種會把記號帶進 LINE。其他：①沒打開才按②
+            const both = !android && !isPrivate;
+            if (both) {
+                el('next1').innerHTML = '<br>看到之後，再回來按②。<br>（回來是 LINE 的網頁，就按上一頁）';
                 el('title2').textContent = '② 回來後，再按這個';
-                el('after2').innerHTML = '<b>兩個都按過就完成了。</b><br>如果沒有打開 LINE，按上一頁回來就好。';
             }
-            for (const n of [1, 2]) el(`way${n}`).addEventListener('click', () => show(`done${n}`));
+            if (!android) {
+                el('after2').innerHTML = (both ? '一樣要看到樂樂家的聊天<span>或加好友畫面。</span><br>' : '') +
+                    '出現「請點擊下方綠色按鈕加入 LINE」<br>就是沒打開：別按那一頁的按鈕，<br>截圖後按上一頁。';
+            }
             el('tip').innerHTML = android
                 ? '如果跳出詢問，<span>按「離開」或「開啟」。</span>'
                 : '如果跳出詢問，<span>按「允許」或「打開」。</span><br>如果停在 LINE 的網頁，<span>按「啟動LINE應用程式」。</span>' +
                     (browser === 'safari' ? '<br>按過「取消」的話，<span>把 Safari 整個關掉再重來。</span>' : '');
+            showTimes();
+            for (const n of [1, 2]) {
+                el(`way${n}`).addEventListener('click', () => {
+                    state[`t${n}`] = new Date().toTimeString().slice(0, 8);
+                    remember();
+                    showTimes();
+                    show('back-note', false);
+                });
+            }
             if (back === '1' || back === '2') {
                 show('back-note');
                 el('back-note').innerHTML = back === '1'
                     ? '剛剛 LINE 沒有打開。<br>如果不是按錯，請改按②。'
-                    : '②也沒有打開 LINE，<br>請把這一頁截圖傳給我。';
+                    : `②也沒有打開 LINE。<br>請把這一頁截圖；不能截圖的話，<br>記下測試編號 ${code}。`;
             }
-            if (!isPrivate) {
-                show('copy-box');
-                copyUrl = `${PAGE_URL}?p`;
-                el('copy-note').innerHTML = `複製後，開一個無痕分頁${browser === 'safari' ? '<br>（Safari 叫「私密瀏覽」）' : ''}，<br>貼上網址，再按一次①。`;
-            }
+            el('copy-tip').innerHTML = (android ? 'Chrome 和三星瀏覽器（有的話），' : 'Safari 和 Chrome，') +
+                '<br>一般分頁、無痕分頁各測一次。' + (android ? '' : '<br>（Safari 的無痕叫「私密瀏覽」）');
             const osName = { android: 'Android', iphone: 'iPhone', ipad: 'iPad' }[os];
-            el('info').innerHTML = `${osName}・${browserName}・${isPrivate ? '無痕分頁' : '一般分頁'}<br>測試編號 ${code}｜第 2 版`;
+            el('where').innerHTML = `第 3 版｜測試編號 ${code}<br>${osName}・${browserName}・${isPrivate ? '無痕分頁' : '一般分頁'}`;
         }
 
-        el('copy').addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(copyUrl);
-                el('copy').textContent = '✅ 複製好了';
-            } catch (e) {
-                el('copy-note').innerHTML = `這個瀏覽器不能自動複製，請長按下面的網址複製：<br><a href="${copyUrl}">${copyUrl}</a>`;
-            }
-        });
+        for (const [id, url] of [['copy-private', `${PAGE_URL}?p&c=${code}`], ['copy-plain', browser === 'line' ? PAGE_URL : `${PAGE_URL}?c=${code}`]]) {
+            const label = el(id).textContent;
+            el(id).addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(url);
+                    el(id).textContent = '✅ 複製好了，去貼上';
+                    setTimeout(() => { el(id).textContent = label; }, 4000);
+                } catch (e) {
+                    el('copy-note').innerHTML = `這個瀏覽器不能自動複製，請長按下面的網址複製：<br><a href="${url}">${url}</a>`;
+                }
+            });
+        }
     </script>
 </body>
 </html>
