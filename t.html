@@ -34,7 +34,7 @@
     <main>
         <h1>LINE 按鈕手機測試</h1>
         <p class="note">店家自己測試用，會打開樂樂家的 LINE</p>
-        <p class="where" id="where">第 3 版</p>
+        <p class="where" id="where">第 4 版</p>
 
         <section id="pc">
             <h2>請用手機掃描，在手機上測</h2>
@@ -140,11 +140,10 @@
         const remember = () => write('sessionStorage', 'line_test_state', JSON.stringify(state));
         remember();
 
-        // 記號例：TEST-V3-android-chrome-1-K7Q2-p（系統、瀏覽器、第幾個按鈕、測試編號；最後的 p 是無痕）
+        // 記號例：TEST-V4-android-chrome-1-K7Q2-p（系統、瀏覽器、第幾個按鈕、測試編號；最後的 p 是無痕）
         // 第一個放 pc=1：中繼頁處理它的方式跟點擊編號一樣，來源變成 PC_QR_ 開頭＝排第一個的點擊編號過得去。
-        // x 是湊長度用的（真的點擊編號大約這麼長），中繼頁不理它。最後的 utm_content=END 有到＝整串都沒有被切斷。
-        const query = (way) => 'pc=1&x=TEST_0123456789-abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789_TEST-LENGTH' +
-            `&in_liff=1&utm_campaign=TEST-V3-${os}-${browser}-${way}-${code}${isPrivate ? '-p' : ''}&utm_content=END`;
+        // x 是湊長度用的（讓整串比最長的廣告連結還長），中繼頁不理它。最後的 utm_content=END 有到＝整串都沒有被切斷。
+        const query = (way) => `pc=1&x=${'TEST-0123456789_'.repeat(24)}&in_liff=1&utm_campaign=TEST-V4-${os}-${browser}-${way}-${code}${isPrivate ? '-p' : ''}&utm_content=END`;
         const backTo = (way) => `${PAGE_URL}?${isPrivate ? 'p=1&' : ''}back=${way}&c=${code}`;
 
         const el = (id) => document.getElementById(id);
@@ -212,10 +211,11 @@
                     ? '剛剛 LINE 沒有打開。<br>如果不是按錯，請改按②。'
                     : `②也沒有打開 LINE。<br>請把這一頁截圖；不能截圖的話，<br>記下測試編號 ${code}。`;
             }
-            el('copy-tip').innerHTML = (android ? 'Chrome 和三星瀏覽器（有的話），' : 'Safari 和 Chrome，') +
+            el('copy-tip').innerHTML = (android && isPrivate ? '先記下測試編號和按過的時間<br>（無痕分頁通常不能截圖）。<br>' : '<b>先把這一頁截圖</b><br>（上面有測試編號和時間）。<br>') +
+                (android ? 'Chrome 和三星瀏覽器（有的話），' : 'Safari 和 Chrome，') +
                 '<br>一般分頁、無痕分頁各測一次。' + (android ? '' : '<br>（Safari 的無痕叫「私密瀏覽」）');
             const osName = { android: 'Android', iphone: 'iPhone', ipad: 'iPad' }[os];
-            el('where').innerHTML = `第 3 版｜測試編號 ${code}<br>${osName}・${browserName}・${isPrivate ? '無痕分頁' : '一般分頁'}`;
+            el('where').innerHTML = `第 4 版｜測試編號 ${code}<br>${osName}・${browserName}・${isPrivate ? '無痕分頁' : '一般分頁'}`;
         }
 
         for (const [id, url] of [['copy-private', `${PAGE_URL}?p&c=${code}`], ['copy-plain', browser === 'line' ? PAGE_URL : `${PAGE_URL}?c=${code}`]]) {
