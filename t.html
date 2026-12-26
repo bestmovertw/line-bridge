@@ -22,6 +22,7 @@
         .grey { color: #333; background: #f0f0f0; border: 0; font-size: 16px; }
         .note, .info { color: #666; font-size: 14px; margin: 0; }
         #tip { margin: 0 0 16px; }
+        .done { display: none; color: #067a35; font-weight: bold; }
         #back-note { margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff4e5; color: #7a4100; font-weight: bold; }
         #pc svg { width: 240px; height: 240px; margin-top: 8px; }
         #copy-note a { word-break: break-all; -webkit-user-select: all; user-select: all; }
@@ -48,11 +49,14 @@
                 <h2>① 按綠色按鈕，按一下就好</h2>
                 <p id="tip"></p>
                 <a id="way1" class="btn green" href="#">👉 點此開啟 LINE</a>
-                <p><b>LINE 打開就完成了。</b><br>如果 LINE 問要不要授權，請同意。</p>
+                <p class="done" id="done1">✅ ①按過了</p>
+                <p><b id="after1">LINE 打開就完成了。</b><br>如果 LINE 問要不要授權，請同意。</p>
             </section>
-            <section>
-                <h2>② LINE 沒打開，才按這個</h2>
+            <section id="second">
+                <h2 id="title2">② LINE 沒打開，才按這個</h2>
                 <a id="way2" class="btn plain" href="#">換另一種方式開</a>
+                <p class="done" id="done2">✅ ②按過了</p>
+                <p id="after2"></p>
             </section>
         </div>
 
@@ -78,7 +82,8 @@
                     `category=android.intent.category.BROWSABLE;package=jp.naver.line.android;` +
                     `S.browser_fallback_url=${encodeURIComponent(addFriendUrl)};end`;
             }
-            return liffUrl.replace('https://liff.line.me/', 'https://line.me/R/app/');
+            const [page, query] = liffUrl.split('?');
+            return `${page.replace('https://liff.line.me/', 'https://line.me/R/app/')}?liff.state=${encodeURIComponent('?' + query)}`;
         }
 
         const ua = navigator.userAgent;
@@ -110,9 +115,11 @@
             for (let i = 0; i < 4; i++) code += '23456789ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 31)];
         }
 
-        // 記號例：TEST-1226-android-chrome-1-K7Q2-p（系統、瀏覽器、第幾個按鈕、測試編號；最後的 p 是無痕）
-        const query = (way) => 'in_liff=1&gclid=&gbraid=&wbraid=' +
-            `&utm_campaign=TEST-1226-${os}-${browser}-${way}-${code}${isPrivate ? '-p' : ''}`;
+        // 記號例：TEST-1227-android-chrome-1-K7Q2-p（系統、瀏覽器、第幾個按鈕、測試編號；最後的 p 是無痕）
+        // 第一個放 pc=1：中繼頁處理它的方式跟點擊編號一樣，來源變成 PC_QR_ 開頭＝排第一個的點擊編號過得去。
+        // 最後的 utm_content=END 用來看後面的參數有沒有被切斷。
+        const query = (way) => 'pc=1&gclid=&gbraid=&wbraid=&in_liff=1' +
+            `&utm_campaign=TEST-1227-${os}-${browser}-${way}-${code}${isPrivate ? '-p' : ''}&utm_content=END`;
         const backTo = (way) => `${PAGE_URL}?${isPrivate ? 'p&' : ''}back=${way}&c=${code}`;
 
         const el = (id) => document.getElementById(id);
@@ -128,12 +135,20 @@
             show('phone');
             const android = os === 'android';
             el('way1').href = openInLineLink(`https://liff.line.me/${LIFF_ID}?${query(1)}`, backTo(1));
-            // 第二種：LINE 自己的網頁「啟動LINE應用程式」按鈕用的連結
+            // 第二種　Android：LINE 自己的網頁「啟動LINE應用程式」按鈕用的連結；iPhone：平常自動開 LINE 用的連結
             el('way2').href = android
-                ? `intent://app/${LIFF_ID}?${query(2)}#Intent;scheme=line;action=android.intent.action.VIEW;` +
+                ? `intent://app/${LIFF_ID}?liff.state=${encodeURIComponent('?' + query(2))}#Intent;scheme=line;action=android.intent.action.VIEW;` +
                     `category=android.intent.category.BROWSABLE;package=jp.naver.line.android;` +
                     `S.browser_fallback_url=${encodeURIComponent(backTo(2))};end`
-                : `line://app/${LIFF_ID}?${query(2)}`;
+                : `https://liff.line.me/${LIFF_ID}?${query(2)}`;
+            // iPhone 一般分頁：兩個都要按（按了才知道哪一種會把記號帶進 LINE）；無痕分頁只測①
+            if (!android && isPrivate) el('second').style.display = 'none';
+            if (!android && !isPrivate) {
+                el('after1').textContent = 'LINE 打開後，回到這一頁再按②。';
+                el('title2').textContent = '② 回來後，再按這個';
+                el('after2').innerHTML = '<b>兩個都按過就完成了。</b><br>如果沒有打開 LINE，按上一頁回來就好。';
+            }
+            for (const n of [1, 2]) el(`way${n}`).addEventListener('click', () => show(`done${n}`));
             el('tip').innerHTML = android
                 ? '如果跳出詢問，<span>按「離開」或「開啟」。</span>'
                 : '如果跳出詢問，<span>按「允許」或「打開」。</span><br>如果停在 LINE 的網頁，<span>按「啟動LINE應用程式」。</span>' +
@@ -150,7 +165,7 @@
                 el('copy-note').innerHTML = `複製後，開一個無痕分頁${browser === 'safari' ? '<br>（Safari 叫「私密瀏覽」）' : ''}，<br>貼上網址，再按一次①。`;
             }
             const osName = { android: 'Android', iphone: 'iPhone', ipad: 'iPad' }[os];
-            el('info').textContent = `${osName}・${browserName}・${isPrivate ? '無痕分頁' : '一般分頁'}｜測試編號 ${code}`;
+            el('info').innerHTML = `${osName}・${browserName}・${isPrivate ? '無痕分頁' : '一般分頁'}<br>測試編號 ${code}｜第 2 版`;
         }
 
         el('copy').addEventListener('click', async () => {
